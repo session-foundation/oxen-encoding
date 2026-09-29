@@ -1,3 +1,9 @@
+oxen-encoding (1.6.1-1~ubuntu2610) stonking; urgency=medium
+
+  * Stonking deb
+
+ -- Jason Rhinelander <jason@session.foundation>  Tue, 29 Sep 2026 16:31:33 -0300
+
 oxen-encoding (1.6.1-1~ubuntu2604) resolute; urgency=medium
 
   * Fix base64 empty encoding adding padding

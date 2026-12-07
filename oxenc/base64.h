@@ -417,14 +417,25 @@ namespace detail {
     };
     template <size_t N>
     struct c_b64_literal : b64_literal<char, N> {
+        // MSVC fails to find members inherited from the base when the literal is used as a
+        // class-type template parameter in a declaration (C2039), so re-export them.
+        using b64_literal<char, N>::size;
+        using b64_literal<char, N>::valid;
+        using b64_literal<char, N>::decoded;
         consteval c_b64_literal(const char (&h)[N]) : b64_literal<char, N>{h} {}
     };
     template <size_t N>
     struct b_b64_literal : b64_literal<std::byte, N> {
+        using b64_literal<std::byte, N>::size;
+        using b64_literal<std::byte, N>::valid;
+        using b64_literal<std::byte, N>::decoded;
         consteval b_b64_literal(const char (&h)[N]) : b64_literal<std::byte, N>{h} {}
     };
     template <size_t N>
     struct u_b64_literal : b64_literal<unsigned char, N> {
+        using b64_literal<unsigned char, N>::size;
+        using b64_literal<unsigned char, N>::valid;
+        using b64_literal<unsigned char, N>::decoded;
         consteval u_b64_literal(const char (&h)[N]) : b64_literal<unsigned char, N>{h} {}
     };
 }  // namespace detail

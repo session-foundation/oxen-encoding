@@ -285,14 +285,25 @@ namespace detail {
 
     template <size_t N>
     struct c_hex_literal : hex_literal<char, N> {
+        // MSVC fails to find members inherited from the base when the literal is used as a
+        // class-type template parameter in a declaration (C2039), so re-export them.
+        using hex_literal<char, N>::size;
+        using hex_literal<char, N>::valid;
+        using hex_literal<char, N>::decoded;
         consteval c_hex_literal(const char (&h)[N]) : hex_literal<char, N>{h} {}
     };
     template <size_t N>
     struct b_hex_literal : hex_literal<std::byte, N> {
+        using hex_literal<std::byte, N>::size;
+        using hex_literal<std::byte, N>::valid;
+        using hex_literal<std::byte, N>::decoded;
         consteval b_hex_literal(const char (&h)[N]) : hex_literal<std::byte, N>{h} {}
     };
     template <size_t N>
     struct u_hex_literal : hex_literal<unsigned char, N> {
+        using hex_literal<unsigned char, N>::size;
+        using hex_literal<unsigned char, N>::valid;
+        using hex_literal<unsigned char, N>::decoded;
         consteval u_hex_literal(const char (&h)[N]) : hex_literal<unsigned char, N>{h} {}
     };
 }  // namespace detail

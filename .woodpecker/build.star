@@ -126,12 +126,7 @@ def main(ctx):
 
         # ARM builds; armhf builds in a 32-bit image on the arm64 agents.
         linux("Debian sid (ARM64)", "debian-sid", arch = "arm64"),
-        linux(
-            "Debian stable (armhf)",
-            "debian-stable/arm32v7",
-            arch = "arm64",
-            cmake = {"CMAKE_CXX_FLAGS": "-fdiagnostics-color=always -Wno-error=maybe-uninitialized"},
-        ),
+        linux("Debian stable (armhf)", "debian-stable/arm32v7", arch = "arm64"),
         linux("Debian bookworm (armhf)", "debian-bookworm/arm32v7", arch = "arm64"),
 
         linux("Ubuntu resolute (amd64)", "ubuntu-resolute"),

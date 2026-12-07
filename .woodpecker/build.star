@@ -117,11 +117,11 @@ def main(ctx):
         lint,
         linux("Debian sid (amd64)", "debian-sid"),
         linux("Debian sid: Debug (amd64)", "debian-sid", cmake = {"CMAKE_BUILD_TYPE": "Debug"}),
-        clang(17),
-        full_llvm(17),
-        clang(19),
-        full_llvm(19),
-        linux("Debian bullseye (amd64)", "debian-bullseye"),
+        clang(21),
+        full_llvm(21),
+        clang(23),
+        full_llvm(23),
+        linux("Debian bookworm (amd64)", "debian-bookworm"),
         linux("Debian stable (i386)", "debian-stable/i386"),
 
         # ARM builds; armhf builds in a 32-bit image on the arm64 agents.
@@ -132,16 +132,11 @@ def main(ctx):
             arch = "arm64",
             cmake = {"CMAKE_CXX_FLAGS": "-fdiagnostics-color=always -Wno-error=maybe-uninitialized"},
         ),
-        linux("Debian bullseye (armhf)", "debian-bullseye/arm32v7", arch = "arm64"),
+        linux("Debian bookworm (armhf)", "debian-bookworm/arm32v7", arch = "arm64"),
 
+        linux("Ubuntu resolute (amd64)", "ubuntu-resolute"),
         linux("Ubuntu noble (amd64)", "ubuntu-noble"),
         linux("Ubuntu jammy (amd64)", "ubuntu-jammy"),
-        linux(
-            "Ubuntu focal (amd64)",
-            "ubuntu-focal",
-            deps = ["g++-10"],
-            cmake = {"CMAKE_C_COMPILER": "gcc-10", "CMAKE_CXX_COMPILER": "g++-10"},
-        ),
 
         macos("macOS (Release, Intel)", "amd64"),
         macos("macOS (Debug, Intel)", "amd64", cmake = {"CMAKE_BUILD_TYPE": "Debug"}),

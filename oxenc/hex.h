@@ -188,7 +188,7 @@ struct hex_decoder final {
   private:
     InputIt _it, _end;
     static_assert(sizeof(decltype(*_it)) == 1, "hex_encoder requires chars/bytes input iterator");
-    char byte;
+    char byte = 0;
 
   public:
     using iterator_category = std::input_iterator_tag;

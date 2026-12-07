@@ -13,7 +13,7 @@ default_cmake = {
     "CMAKE_CXX_COMPILER_LAUNCHER": "ccache",
 }
 
-run_tests = ["./tests/tests --use-colour yes"]
+run_tests = ["./tests/tests --colour-mode ansi"]
 
 def cmake_args(opts):
     args = []
@@ -79,7 +79,7 @@ def full_llvm(version):
         "CMAKE_CXX_COMPILER": "clang++-%d" % version,
         "CMAKE_CXX_FLAGS": "-fdiagnostics-color=always -stdlib=libc++",
     }
-    for kind in ["EXE", "MODULE", "SHARED", "STATIC"]:
+    for kind in ["EXE", "MODULE", "SHARED"]:
         cmake["CMAKE_%s_LINKER_FLAGS" % kind] = "-fuse-ld=lld-%d" % version
     return linux(
         "Debian sid: llvm-%d (amd64)" % version,
@@ -163,7 +163,7 @@ def main(ctx):
             },
             test = [
                 'export WINEPATH="$$(dirname $$(/usr/bin/x86_64-w64-mingw32-g++-posix -print-libgcc-file-name));/usr/x86_64-w64-mingw32/lib"',
-                "WINEDEBUG=-all wine-stable ./tests/tests.exe --use-colour yes",
+                "WINEDEBUG=-all wine-stable ./tests/tests.exe --colour-mode ansi",
             ],
         ),
     ]

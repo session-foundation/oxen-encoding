@@ -335,14 +335,25 @@ namespace detail {
     };
     template <size_t N>
     struct c_b32z_literal : b32z_literal<char, N> {
+        // MSVC fails to find members inherited from the base when the literal is used as a
+        // class-type template parameter in a declaration (C2039), so re-export them.
+        using b32z_literal<char, N>::size;
+        using b32z_literal<char, N>::valid;
+        using b32z_literal<char, N>::decoded;
         consteval c_b32z_literal(const char (&h)[N]) : b32z_literal<char, N>{h} {}
     };
     template <size_t N>
     struct b_b32z_literal : b32z_literal<std::byte, N> {
+        using b32z_literal<std::byte, N>::size;
+        using b32z_literal<std::byte, N>::valid;
+        using b32z_literal<std::byte, N>::decoded;
         consteval b_b32z_literal(const char (&h)[N]) : b32z_literal<std::byte, N>{h} {}
     };
     template <size_t N>
     struct u_b32z_literal : b32z_literal<unsigned char, N> {
+        using b32z_literal<unsigned char, N>::size;
+        using b32z_literal<unsigned char, N>::valid;
+        using b32z_literal<unsigned char, N>::decoded;
         consteval u_b32z_literal(const char (&h)[N]) : b32z_literal<unsigned char, N>{h} {}
     };
 }  // namespace detail
